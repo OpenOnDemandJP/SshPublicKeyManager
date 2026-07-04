@@ -80,8 +80,8 @@ Visit your OOD dashboard and look for **SSH Public Key** under **Files**.
 
 Open the app in your browser. The page shows your registered public keys and a form for adding a new one.
 
-- **Registered Public Keys**: Lists each key's type, SHA256 fingerprint, and comment. Click **Delete** to remove a key (the fingerprint is used to identify which key to remove).
 - **Add a Public Key**: Paste a single public key (e.g. the contents of `id_ed25519.pub`) into the text area and click **Add**. The key is validated before being saved, and duplicate keys are rejected.
+- **Registered Public Keys**: Lists each key's type, SHA256 fingerprint, and comment. Click **Delete** to remove a key (the fingerprint is used to identify which key to remove).
 
 ## Troubleshooting
 

@@ -6,6 +6,21 @@
 <% end %>
 
 <div class="card mb-4">
+  <div class="card-header text-bg-primary">Add a Public Key</div>
+  <div class="card-body">
+    <form method="post" action="<%= url("/keys") %>">
+      <input type="hidden" name="authenticity_token" value="<%= csrf_token %>">
+      <div class="mb-3">
+        <label for="public_key" class="form-label">Public key (paste one key at a time)</label>
+        <textarea class="form-control font-monospace" id="public_key" name="public_key" rows="3"
+                  placeholder="ssh-ed25519 AAAA... user@example" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+  </div>
+</div>
+
+<div class="card mb-4">
   <div class="card-header text-bg-primary">Registered Public Keys</div>
   <div class="card-body">
     <% if @keys.empty? %>
@@ -46,20 +61,5 @@
         </table>
       </div>
     <% end %>
-  </div>
-</div>
-
-<div class="card mb-4">
-  <div class="card-header text-bg-primary">Add a Public Key</div>
-  <div class="card-body">
-    <form method="post" action="<%= url("/keys") %>">
-      <input type="hidden" name="authenticity_token" value="<%= csrf_token %>">
-      <div class="mb-3">
-        <label for="public_key" class="form-label">Public key (paste one key at a time)</label>
-        <textarea class="form-control font-monospace" id="public_key" name="public_key" rows="3"
-                  placeholder="ssh-ed25519 AAAA... user@example" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary">Add</button>
-    </form>
   </div>
 </div>
