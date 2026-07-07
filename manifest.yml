@@ -1,5 +1,5 @@
 name: SSH Public Key
-category: Files
+category: Clusters
 description: |
   View, add, and remove SSH public keys in ~/.ssh/authorized_keys
   from your browser.
