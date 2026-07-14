@@ -74,7 +74,7 @@ primary_text:  "#ffffff"  # カードヘッダーとAddボタンのテキスト�
 
 ### 3. 確認
 
-OODダッシュボードの **Files** カテゴリに **SSH Public Key** が表示されていれば完了です。
+OODダッシュボードの **Clusters** カテゴリに **SSH Public Key** が表示されていれば完了です。
 
 ## 使い方
 

@@ -74,7 +74,7 @@ After editing, restart Open OnDemand to apply changes (click **Restart Web Serve
 
 ### 3. Verify
 
-Visit your OOD dashboard and look for **SSH Public Key** under **Files**.
+Visit your OOD dashboard and look for **SSH Public Key** under **Clusters**.
 
 ## Usage
 
