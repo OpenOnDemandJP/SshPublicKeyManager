@@ -45,6 +45,15 @@ class App < Sinatra::Base
 
   use Rack::Protection::AuthenticityToken
 
+  # OOD serves apps in its dev sandbox (~/ondemand/dev) with RACK_ENV=development,
+  # where Sinatra only permits localhost/*.test as Host and rejects the portal's
+  # real FQDN with "Host not permitted". Relax that only when Passenger is serving
+  # us; a bare `rackup` on a workstation keeps Sinatra's DNS-rebinding guard, which
+  # matters because this app writes ~/.ssh/authorized_keys.
+  configure :development do
+    set :host_authorization, { permitted_hosts: [] } if defined?(PhusionPassenger)
+  end
+
   helpers do
     def h(text)
       Rack::Utils.escape_html(text)
