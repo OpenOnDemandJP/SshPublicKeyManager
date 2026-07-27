@@ -131,6 +131,10 @@ bundle exec rackup -p 9292
 cp ~/.ssh/authorized_keys ~/.ssh/authorized_keys.bak
 ```
 
+### アクセスは localhost から
+
+`rackup` で起動した場合、Sinatra は development モードで動作し、`Host` ヘッダが `localhost` / `*.localhost` / `*.test` / IPアドレスのいずれでもないリクエストを `Host not permitted`（HTTP 403）で拒否します。DNS rebinding 攻撃への対策として Sinatra 4.1.0 で追加された既定の動作（CVE-2024-21510）です。このアプリは `~/.ssh/authorized_keys` を書き換えられるため、ローカルテスト時もこの保護は意図的に残してあります。
+
 ## 既知の制限事項
 
 - 公開鍵の保存場所は `${HOME}/.ssh/authorized_keys` に固定されています。

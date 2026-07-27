@@ -131,6 +131,10 @@ In this case, actions in the UI will modify your real `~/.ssh/authorized_keys`. 
 cp ~/.ssh/authorized_keys ~/.ssh/authorized_keys.bak
 ```
 
+### Access from localhost
+
+When started with `rackup`, Sinatra runs in development mode and rejects any request whose `Host` header is not `localhost`, `*.localhost`, `*.test`, or an IP address with `Host not permitted` (HTTP 403). This is the default behaviour introduced in Sinatra 4.1.0 to guard against DNS rebinding attacks (CVE-2024-21510). Since this app can modify `~/.ssh/authorized_keys`, the protection is deliberately left in place for local testing.
+
 ## Known Limitations
 
 - The public key storage location is fixed to `${HOME}/.ssh/authorized_keys`.
