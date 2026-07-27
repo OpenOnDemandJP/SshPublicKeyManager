@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0] - 2026-07-27
+
+### Fixed
+- Installing the app in the Open OnDemand dev sandbox (`~/ondemand/dev`) no longer
+  fails with "Host not permitted". Apps there run with `RACK_ENV=development`,
+  where Sinatra restricts the `Host` header to localhost and `*.test`; the portal
+  FQDN is now permitted when Passenger serves the app. A plain `rackup` on a
+  workstation keeps Sinatra's default protection.
+
+### Changed
+- Move the manifest category from `Files` to `Clusters`
+- Show "Add a Public Key" above "Registered Public Keys"
+- Lighten the textarea placeholder color
+
 ## [1.0.0] - 2026-06-22
 
 ### Added
